@@ -2,6 +2,7 @@
 (function () {
   var W = 1000, H = 750;          // tamano logico de la pizarra (4:3)
   var PEN = 10;                    // grosor del rotulador
+  var HELP = { ander: 'trace', ewan: 'picture' };   // ayudas para los que aun no leen bien
   var COLORS = ['#222222', '#e53935', '#1e88e5', '#43a047', '#fdd835', '#fb8c00', '#6d4c41', '#8e24aa'];
 
   function $(id) { return document.getElementById(id); }
@@ -212,7 +213,8 @@
     var html = '';
     if (g.result && g.result.type === 'guess') {
       html = '<div class="faces" id="ovFaces"></div><div>' + name(g.result.who) + ' guessed it! +1</div>' +
-        '<div class="note">It was</div><div class="word">' + g.result.word + '</div>';
+        '<div class="note">It was</div><div class="word">' + g.result.word + '</div>' +
+        '<div class="note">Next: ' + name(g.drawer) + '</div>';
     } else if (g.result && g.result.type === 'skip') {
       html = '<div>Nobody guessed it.</div><div class="note">It was</div><div class="word">' + g.result.word + '</div>' +
         '<div class="note">Next: ' + name(g.drawer) + '</div>';
@@ -395,7 +397,7 @@
   }
 
   function pickWord() {
-    var deck = (store('deck') || '').split(',');
+    var deck = (store('deck' + WORDS.length) || '').split(',');
     var clean = [];
     for (var i = 0; i < deck.length; i++) { if (deck[i] !== '' && WORDS[+deck[i]]) { clean.push(+deck[i]); } }
     if (!clean.length) {
@@ -403,7 +405,7 @@
       shuffle(clean);
     }
     var n = clean.pop();
-    store('deck', clean.join(','));
+    store('deck' + WORDS.length, clean.join(','));
     return WORDS[n];
   }
 
@@ -428,9 +430,12 @@
   function padDraw() {
     panes('padDraw');
     hide($('padPick'));
-    var isAnder = pad.game.drawer === 'ander';
-    setClass($('padDraw'), 'ander', isAnder);
-    $('padHint').innerHTML = isAnder ? pad.word[1] : '';
+    // Ander (aun no lee): dibujito grande y el dibujo en flojito para seguirlo.
+    // Ewan: dibujito al lado de la palabra.
+    var help = HELP[pad.game.drawer] || '';
+    setClass($('padDraw'), 'ander', help === 'trace');
+    setClass($('padDraw'), 'picture', help === 'picture');
+    $('padHint').innerHTML = help ? pad.word[1] : '';
     $('padWord').innerHTML = '<small>Draw this:</small>' + pad.word[0];
     padLayout();
   }
@@ -440,7 +445,22 @@
     var c = $('padCanvas');
     fit(c, null, $('padBoardWrap'));
     clearBoard(pad.ctx, c);
+    drawTrace();
     for (var i = 0; i < pad.segs.length; i++) { drawSeg(pad.ctx, c, pad.segs[i]); }
+  }
+
+  // El dibujo a realizar, muy flojito, para que Ander lo pueda repasar (solo en el iPad).
+  function drawTrace() {
+    var c = $('padCanvas');
+    if (!pad.game || HELP[pad.game.drawer] !== 'trace' || !pad.word || !c.width) { return; }
+    var ctx = pad.ctx;
+    ctx.save();
+    ctx.globalAlpha = 0.2;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = Math.round(c.height * 0.72) + 'px sans-serif';
+    ctx.fillText(pad.word[1], c.width / 2, c.height * 0.54);
+    ctx.restore();
   }
 
   function padClearBoard(send) {
@@ -448,7 +468,7 @@
     pad.cur = null;
     pad.seq = 0;
     var c = $('padCanvas');
-    if (pad.ctx && c.width) { clearBoard(pad.ctx, c); }
+    if (pad.ctx && c.width) { clearBoard(pad.ctx, c); drawTrace(); }
     if (send) { FB.clearStrokes(); }
   }
 
@@ -557,21 +577,21 @@
   });
 
   // ---- Fin del turno ----
-  function nextTurn(result, nextDrawer) {
+  // Se dibuja por turnos, siempre en el mismo orden: todos dibujan las mismas veces.
+  function nextTurn(result) {
     var g = pad.game;
+    var i = 0;
+    for (var k = 0; k < g.players.length; k++) { if (g.players[k] === g.drawer) { i = k; } }
     g.result = result;
     g.turn++;
-    g.drawer = nextDrawer;
+    g.drawer = g.players[(i + 1) % g.players.length];
     g.state = g.turn >= g.total ? 'end' : 'pass';
     saveGame();
     if (g.state === 'end') { padEnd(); } else { padPass(); }
   }
 
   onTap($('btnSkip'), function () {
-    var g = pad.game;
-    var i = 0;
-    for (var k = 0; k < g.players.length; k++) { if (g.players[k] === g.drawer) { i = k; } }
-    nextTurn({ type: 'skip', word: pad.word[0] }, g.players[(i + 1) % g.players.length]);
+    nextTurn({ type: 'skip', word: pad.word[0] });
   });
 
   onTap($('btnGot'), function () {
@@ -581,7 +601,7 @@
       if (g.players[i] === g.drawer) { continue; }
       box.appendChild(faceButton(g.players[i], function (id) {
         g.scores[id] = (g.scores[id] || 0) + 1;
-        nextTurn({ type: 'guess', who: id, word: pad.word[0] }, id);
+        nextTurn({ type: 'guess', who: id, word: pad.word[0] });
       }, false));
     }
     show($('padPick'));

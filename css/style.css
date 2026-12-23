@@ -108,6 +108,8 @@ button { font-family: inherit; cursor: pointer; }
 #padHint { font-size: 60px; width: 80px; }
 #padWord { -webkit-flex: 1; flex: 1; font-size: 40px; font-weight: bold; color: #e8590c; text-align: left; text-transform: uppercase; }
 #padWord small { font-size: 20px; color: #6b6f9a; text-transform: none; font-weight: normal; display: block; }
+#padHint:empty { display: none; }
+#padDraw.picture #padHint { font-size: 70px; width: 100px; }
 #padDraw.ander #padTop { height: 140px; }
 #padDraw.ander #padHint { font-size: 110px; width: 150px; }
 #padBoardWrap { position: absolute; left: 14px; right: 14px; top: 88px; bottom: 88px; }
