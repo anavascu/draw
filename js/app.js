@@ -435,7 +435,9 @@
     var help = HELP[pad.game.drawer] || '';
     setClass($('padDraw'), 'ander', help === 'trace');
     setClass($('padDraw'), 'picture', help === 'picture');
-    $('padHint').innerHTML = help ? pad.word[1] : '';
+    // Ewan solo ve el dibujito si lo pide con el boton.
+    $('padHint').innerHTML = help === 'trace' ? pad.word[1] : '';
+    if (help === 'picture') { show($('btnPic')); } else { hide($('btnPic')); }
     $('padWord').innerHTML = '<small>Draw this:</small>' + pad.word[0];
     padLayout();
   }
@@ -568,6 +570,11 @@
     $('btnClear').innerHTML = 'Clear';
     setClass($('btnClear'), 'warn', false);
     padClearBoard(true);
+  });
+
+  onTap($('btnPic'), function () {
+    $('padHint').innerHTML = pad.word[1];
+    hide($('btnPic'));
   });
 
   onTap($('btnNewWord'), function () {
