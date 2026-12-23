@@ -488,7 +488,7 @@
   }
 
   function penDown(x, y) {
-    pad.cur = { c: pad.color, p: [x, y] };
+    pad.cur = { c: pad.color, p: [x, y], keys: [] };
     pad.segs.push(pad.cur);
     pad.sent = 0;
     drawSeg(pad.ctx, $('padCanvas'), { c: pad.color, p: [x, y] });
@@ -519,7 +519,9 @@
     if (pad.sent >= n) { return; }
     var from = pad.sent === 0 ? 0 : pad.sent - 2;   // empieza en el ultimo punto enviado
     var pts = cur.p.slice(from, n);
-    FB.addSegment(key(), { c: cur.c, p: pts.join(',') });
+    var k = key();
+    cur.keys.push(k);
+    FB.addSegment(k, { c: cur.c, p: pts.join(',') });
     pad.sent = n;
   }
 
@@ -556,6 +558,16 @@
 
   // Que la pagina no se mueva al dibujar en el iPad.
   document.addEventListener('touchmove', function (e) { if (mode === 'pad' && !hasClass($('padDraw'), 'hidden')) { e.preventDefault(); } }, false);
+
+  // Deshacer: quita el ultimo trazo del iPad y de la tele.
+  onTap($('btnUndo'), function () {
+    if (pad.cur || !pad.segs.length) { return; }
+    var last = pad.segs.pop();
+    var gone = {};
+    for (var i = 0; i < (last.keys || []).length; i++) { gone[last.keys[i]] = null; }
+    if (last.keys && last.keys.length) { FB.send('PATCH', '/strokes', gone); }
+    padLayout();
+  });
 
   var clearArmed = false;
   onTap($('btnClear'), function () {
