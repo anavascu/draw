@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Draw it!</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Elegir aparato -->
+<div id="role" class="screen">
+  <h1 class="logo">Draw <span>it!</span></h1>
+  <p class="sub">Where are you?</p>
+  <div class="role-buttons">
+    <button class="rbtn" id="btnTv" data-role="tv"><span class="big">📺</span>TV<small>to watch and guess</small></button>
+    <button class="rbtn" id="btnPad" data-role="pad"><span class="big">✏️</span>iPad<small>to draw</small></button>
+  </div>
+</div>
+
+<!-- Tele -->
+<div id="tv" class="screen hidden">
+  <div id="tvTop"><div id="tvTopFace"></div><div id="tvTopText"></div><div id="tvTurn"></div></div>
+  <div id="tvMain">
+    <div id="tvBoardWrap">
+      <div id="tvBoard"><canvas id="tvCanvas"></canvas><div id="tvOverlay" class="hidden"></div></div>
+    </div>
+    <div id="tvScores"></div>
+  </div>
+  <div id="tvStatus" class="off"></div>
+</div>
+
+<!-- iPad -->
+<div id="pad" class="screen hidden">
+  <div id="padSetup" class="pane hidden">
+    <h1 class="logo small">Draw <span>it!</span></h1>
+    <p class="sub">Who's playing? Tap the faces.</p>
+    <div id="setupFaces" class="face-grid"></div>
+    <div class="rounds">
+      <span>Rounds</span>
+      <button class="round-btn" id="roundsMinus">−</button>
+      <b id="roundsNum">2</b>
+      <button class="round-btn" id="roundsPlus">+</button>
+    </div>
+    <div class="row">
+      <button class="btn go" id="btnStart">Start!</button>
+      <button class="btn hidden" id="btnContinue">Continue game</button>
+    </div>
+    <button class="link" id="btnChange">Change device</button>
+  </div>
+
+  <div id="padPass" class="pane hidden">
+    <div id="passResult" class="result"></div>
+    <div id="passFace" class="big-face"></div>
+    <h2 id="passTitle"></h2>
+    <button class="btn go" id="btnShow"></button>
+    <button class="link" id="btnEnd">End game</button>
+  </div>
+
+  <div id="padDraw" class="pane hidden">
+    <div id="padTop">
+      <div id="padHint"></div>
+      <div id="padWord"></div>
+      <button class="btn small" id="btnNewWord">New word</button>
+    </div>
+    <div id="padBoardWrap"><canvas id="padCanvas"></canvas></div>
+    <div id="padTools">
+      <div id="colors"></div>
+      <button class="btn small" id="btnClear">Clear</button>
+      <button class="btn small" id="btnSkip">Skip</button>
+      <button class="btn go" id="btnGot">Got it! ✓</button>
+    </div>
+    <div id="padPick" class="hidden">
+      <div class="pick-box">
+        <h2>Who guessed it?</h2>
+        <div id="pickFaces" class="face-grid"></div>
+        <button class="btn" id="btnPickBack">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="padEnd" class="pane hidden">
+    <h1 class="logo small">Game over!</h1>
+    <div id="endList"></div>
+    <div class="row">
+      <button class="btn go" id="btnAgain">Play again</button>
+      <button class="btn" id="btnNew">New game</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/fb.js"></script>
+<script src="js/faces.js"></script>
+<script src="js/words.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
