@@ -371,7 +371,7 @@ var FACES = (function () {
     // recorta en circulo
     ctx.beginPath();
     ctx.arc(c.width / 2, c.height / 2, c.width / 2, 0, Math.PI * 2, false);
-    ctx.fillStyle = '#ffe9b8';
+    ctx.fillStyle = '#eef0f6';
     ctx.fill();
     ctx.save();
     ctx.clip();
