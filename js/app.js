@@ -196,11 +196,11 @@
       var txt = win.length === 1 ? name(win[0]) + ' wins!' : 'It\'s a tie!';
       ov.innerHTML = '<div class="faces" id="ovFaces"></div><div class="word">' + txt + '</div>' +
         resultHtml(g.result) + '<div class="note">Well done, everyone!</div>';
-      facesHtml($('ovFaces'), win, 200);
+      facesHtml($('ovFaces'), win, 280);
       show(ov);
       return;
     }
-    topFace.appendChild(face(g.drawer, 90));
+    topFace.appendChild(face(g.drawer, 120));
     turn.innerHTML = 'Turn ' + Math.min(g.turn + 1, g.total) + ' of ' + g.total;
     if (g.state === 'draw') {
       top.innerHTML = name(g.drawer) + ' is drawing. What is it?';
@@ -221,7 +221,7 @@
         '<div class="note">Everyone else: look at the TV and shout your guess.</div>';
     }
     ov.innerHTML = html;
-    if ($('ovFaces')) { facesHtml($('ovFaces'), [g.result && g.result.type === 'guess' ? g.result.who : g.drawer], 200); }
+    if ($('ovFaces')) { facesHtml($('ovFaces'), [g.result && g.result.type === 'guess' ? g.result.who : g.drawer], 280); }
     show(ov);
   }
 
@@ -233,6 +233,7 @@
   function tvScores(g) {
     var box = $('tvScores');
     box.innerHTML = '';
+    setClass(box, 'many', g.players.length > 5);
     var list = g.players.slice(0);
     if (g.state === 'end') {
       list.sort(function (a, b) { return ((g.scores[b] || 0) - (g.scores[a] || 0)); });
@@ -241,7 +242,7 @@
       var id = list[i];
       var row = document.createElement('div');
       row.className = 'score' + (g.state !== 'end' && id === g.drawer ? ' drawing' : '');
-      row.appendChild(face(id, 80));
+      row.appendChild(face(id, 120));
       var n = document.createElement('div'); n.className = 'name'; n.innerHTML = name(id);
       var p = document.createElement('div'); p.className = 'pts'; p.innerHTML = (g.scores && g.scores[id]) || 0;
       row.appendChild(n); row.appendChild(p);
@@ -301,7 +302,7 @@
   function faceButton(id, fn, on) {
     var b = document.createElement('button');
     b.className = 'fbtn' + (on ? ' on' : '');
-    b.appendChild(face(id, window.innerWidth < 700 ? 80 : 120));
+    b.appendChild(face(id, window.innerWidth < 700 ? 96 : 144));
     var t = document.createElement('div');
     t.innerHTML = name(id);
     b.appendChild(t);
@@ -359,7 +360,7 @@
     else if (g.result && g.result.type === 'skip') { r.innerHTML = 'Nobody guessed <b>' + g.result.word + '</b>.'; }
     else { r.innerHTML = ''; }
     $('passFace').innerHTML = '';
-    $('passFace').appendChild(face(g.drawer, window.innerWidth < 700 ? 150 : 220));
+    $('passFace').appendChild(face(g.drawer, window.innerWidth < 700 ? 200 : 300));
     $('passTitle').innerHTML = 'Pass the iPad to ' + name(g.drawer) + '!';
     $('btnShow').innerHTML = 'I\'m ' + name(g.drawer) + '! Show my word';
   }
@@ -596,11 +597,12 @@
     var best = g.scores[list[0]] || 0;
     var box = $('endList');
     box.innerHTML = '';
+    setClass(box, 'many', list.length > 5);
     for (var i = 0; i < list.length; i++) {
       var row = document.createElement('div');
       var pts = g.scores[list[i]] || 0;
       row.className = 'end-row' + (pts === best ? ' win' : '');
-      row.appendChild(face(list[i], 70));
+      row.appendChild(face(list[i], window.innerWidth < 700 || list.length > 5 ? 70 : 100));
       var n = document.createElement('div'); n.className = 'name'; n.innerHTML = name(list[i]) + (pts === best ? ' 🏆' : '');
       var p = document.createElement('div'); p.className = 'pts'; p.innerHTML = pts;
       row.appendChild(n); row.appendChild(p);
