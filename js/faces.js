@@ -20,9 +20,9 @@ var FACES = (function () {
   var LOOK = {
     papi:   { w: 58, h: 78, jaw: 22, neck: 34, iris: '#6f7a3c', hair: '#2b2118', brow: '#2b2118' },
     mami:   { w: 60, h: 74, jaw: 34, neck: 32, iris: '#4a2a17', hair: '#6b4426', brow: '#4a3020', lashes: true },
-    adelyn: { w: 58, h: 70, jaw: 36, neck: 28, iris: '#4a2a17', hair: '#b4562c', brow: '#8a3f20', lashes: true },
-    ewan:   { w: 64, h: 70, jaw: 46, neck: 46, iris: '#4a2a17', hair: '#5a3a22', brow: '#4a2f1c' },
-    ander:  { w: 60, h: 66, jaw: 42, neck: 28, iris: '#4a2a17', hair: '#e6c15c', brow: '#c9a243' },
+    adelyn: { w: 58, h: 70, jaw: 36, neck: 28, iris: '#4a2a17', hair: '#a87a48', brow: '#7a5530', lashes: true },
+    ewan:   { w: 64, h: 70, jaw: 46, neck: 46, iris: '#4a2a17', hair: '#a87a48', brow: '#7a5530' },
+    ander:  { w: 60, h: 66, jaw: 42, neck: 28, iris: '#4a2a17', hair: '#e3a35e', brow: '#c07f45' },
     maria:  { w: 58, h: 74, jaw: 32, neck: 30, iris: '#4a2a17', hair: '#2a1c15', brow: '#2a1c15', lashes: true },
     santi:  { w: 62, h: 76, jaw: 38, neck: 40, iris: '#3b2416', hair: '#151515', brow: '#151515' }
   };
@@ -193,11 +193,11 @@ var FACES = (function () {
     ctx.beginPath();
     ctx.moveTo(-L.w - 2, -10); ctx.quadraticCurveTo(-L.w - 4, -50, -40, -64);
     ctx.lineTo(-34, -52); ctx.quadraticCurveTo(-L.w + 8, -40, -L.w + 6, -6); ctx.closePath();
-    fill(ctx, '#8d8a86');
+    fill(ctx, L.hair);
     ctx.beginPath();
     ctx.moveTo(L.w + 2, -10); ctx.quadraticCurveTo(L.w + 4, -50, 40, -64);
     ctx.lineTo(34, -52); ctx.quadraticCurveTo(L.w - 8, -40, L.w - 6, -6); ctx.closePath();
-    fill(ctx, '#8d8a86');
+    fill(ctx, L.hair);
     // parte de arriba, con entradas y peinado hacia un lado
     ctx.beginPath();
     ctx.moveTo(-44, -60);
@@ -244,7 +244,7 @@ var FACES = (function () {
     ctx.quadraticCurveTo(-L.w + 6, -20, -L.w + 10, 30);
     ctx.closePath();
     fill(ctx, L.hair);
-    ctx.strokeStyle = 'rgba(160,120,30,0.5)'; ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(170,95,40,0.5)'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(-30, -60); ctx.quadraticCurveTo(0, -80, 30, -60); ctx.stroke();
   }
 
