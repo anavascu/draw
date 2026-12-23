@@ -13,8 +13,9 @@ button { font-family: inherit; cursor: pointer; }
 .hidden { display: none !important; }
 .screen { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 
-.logo { font-size: 72px; margin: 0; text-align: center; color: #ffd23f; text-shadow: 0 5px 0 #c4501f; letter-spacing: 2px; }
-.logo span { color: #5ee0c0; text-shadow: 0 5px 0 #1d7f74; }
+.logo { font-size: 72px; margin: 0; text-align: center; color: #2b2d6e; letter-spacing: -1px;
+  font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 800; }
+.logo span { color: #e8590c; padding-bottom: 0.14em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9 Q 15 2 27 8 T 51 8 T 75 8 T 97 6' fill='none' stroke='%23e8590c' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left bottom; background-size: 100% 0.22em; }
 .logo.small { font-size: 46px; }
 .sub { text-align: center; font-size: 26px; margin: 10px 0 20px; color: #6b6f9a; }
 
