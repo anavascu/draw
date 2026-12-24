@@ -231,13 +231,15 @@
     }
     topFace.appendChild(face(g.drawer, 120));
     turn.innerHTML = 'Turn ' + Math.min(g.turn + 1, g.total) + ' of ' + g.total;
-    if (g.state === 'draw' && g.hint) {
-      $('tvHint').innerHTML = g.hint;
-      setClass($('tvHintBox'), 'long', g.hint.length > 18);
-      show($('tvHintBox'));
-    }
     if (g.state === 'draw') {
-      top.innerHTML = name(g.drawer) + (g.hint ? ' is drawing' : ' is drawing. What is it?');
+      // Aviso de pista, siempre visible mientras se dibuja (igual que el boton del iPad).
+      var lv = g.clue || 0;
+      $('tvHint').innerHTML = g.hint || '';
+      setClass($('tvHint'), 'long', !!g.hint && g.hint.length > 18);
+      $('tvClue').innerHTML = clueLabel(lv);
+      setClass($('tvClue'), 'off', lv >= 2);
+      show($('tvHintBox'));
+      top.innerHTML = name(g.drawer) + ' is drawing';
       hide(ov);
       return;
     }
@@ -516,20 +518,23 @@
     return out.join('   ');
   }
 
+  // El mismo boton (y en el mismo sitio) en el iPad y en la tele.
   function paintHintButton() {
     var b = $('btnHint');
     var lv = pad.hintLevel || 0;
-    // Tras la segunda pista el boton queda en flojito (no se puede tocar).
-    b.disabled = lv >= 2;
-    b.innerHTML = '<span class="bulb">💡</span>' + (lv === 1 ? 'Another clue' : 'Clue');
-    $('padWord').innerHTML = '<small>' + (lv ? 'TV clue: <span class="hint-mini">' + hintText(pad.word[0], lv) + '</span>' : 'Draw this:') +
-      '</small>' + pad.word[0];
+    b.disabled = lv >= 2;   // tras la segunda pista queda en flojito
+    b.innerHTML = clueLabel(lv);
+    var pat = lv ? hintText(pad.word[0], lv) : '';
+    $('padClue').innerHTML = pat;
+    setClass($('padClue'), 'long', pat.length > 18);
+    $('padWord').innerHTML = '<small>Draw this:</small>' + pad.word[0];
   }
 
   onTap($('btnHint'), function () {
     if ((pad.hintLevel || 0) >= 2) { return; }
     pad.hintLevel = (pad.hintLevel || 0) + 1;
     pad.game.hint = hintText(pad.word[0], pad.hintLevel);
+    pad.game.clue = pad.hintLevel;
     saveGame();
     paintHintButton();
   });
@@ -537,6 +542,11 @@
   function resetHint() {
     pad.hintLevel = 0;
     pad.game.hint = null;
+    pad.game.clue = 0;
+  }
+
+  function clueLabel(lv) {
+    return '<span class="bulb">💡</span>' + (lv === 0 ? 'Clue?' : (lv === 1 ? 'Another clue?' : 'No more clues'));
   }
 
   // ---- Dibujar ----
@@ -721,7 +731,7 @@
 
   onTap($('btnNewWord'), function () {
     pad.word = pickWord();
-    if (pad.game.hint) { resetHint(); saveGame(); } else { resetHint(); }
+    if (pad.game.clue) { resetHint(); saveGame(); } else { resetHint(); }
     padClearBoard(true);
     padDraw();
   });
@@ -734,6 +744,7 @@
     for (var k = 0; k < g.players.length; k++) { if (g.players[k] === g.drawer) { i = k; } }
     g.result = result;
     g.hint = null;
+    g.clue = 0;
     wordsDone();
     g.turn++;
     g.drawer = g.players[(i + 1) % g.players.length];
