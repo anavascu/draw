@@ -205,6 +205,7 @@
     var top = $('tvTopText'), topFace = $('tvTopFace'), ov = $('tvOverlay'), turn = $('tvTurn');
     topFace.innerHTML = '';
     turn.innerHTML = '';
+    hide($('tvHintBox'));
     if (!g || !g.players || !g.players.length) {
       top.innerHTML = 'Draw it!';
       ov.innerHTML = '<div>Waiting for the iPad…</div><div class="note">On the iPad, open <b>anavascu.github.io/draw</b> and tap <b>iPad</b>.</div>';
@@ -229,8 +230,13 @@
     }
     topFace.appendChild(face(g.drawer, 120));
     turn.innerHTML = 'Turn ' + Math.min(g.turn + 1, g.total) + ' of ' + g.total;
+    if (g.state === 'draw' && g.hint) {
+      $('tvHint').innerHTML = g.hint;
+      setClass($('tvHintBox'), 'long', g.hint.length > 18);
+      show($('tvHintBox'));
+    }
     if (g.state === 'draw') {
-      top.innerHTML = name(g.drawer) + ' is drawing. What is it?';
+      top.innerHTML = name(g.drawer) + (g.hint ? ' is drawing' : ' is drawing. What is it?');
       hide(ov);
       return;
     }
@@ -301,6 +307,7 @@
       if (!hasClass($('padSetup'), 'hidden')) { setupFaces(); }
     };
     buildColors();
+    loadUsed();
     padSetup();
     FB.get('/game', function (ok, g) {
       if (ok && g && g.players && g.state !== 'end') { pad.saved = g; show($('btnContinue')); }
@@ -413,6 +420,7 @@
   onTap($('btnShow'), function () {
     pad.word = pickWord();
     pad.game.state = 'draw';
+    resetHint();
     padClearBoard(true);
     saveGame();
     padDraw();
@@ -439,17 +447,94 @@
     return a;
   }
 
+  // Palabras usadas: se guardan en el iPad y en Firebase (si Safari borra su memoria, no se
+  // pierden). No se repite ninguna hasta haberlas usado todas. La palabra del turno solo se
+  // apunta en Firebase cuando el turno acaba, asi la tele nunca la recibe antes de tiempo.
+  function loadUsed() {
+    pad.used = {};
+    pad.pending = [];
+    var local = (store('used') || '').split('|');
+    for (var i = 0; i < local.length; i++) { if (local[i]) { pad.used[local[i]] = true; } }
+    FB.get('/used', function (ok, data) {
+      if (!ok || typeof data !== 'string') { return; }
+      var list = data.split('|');
+      for (var j = 0; j < list.length; j++) { if (list[j]) { pad.used[list[j]] = true; } }
+    });
+  }
+
+  function saveUsed() {
+    var list = [];
+    for (var w in pad.used) { if (pad.used.hasOwnProperty(w)) { list.push(w); } }
+    var txt = list.join('|');
+    store('used', txt);
+    FB.send('PUT', '/used', txt);
+  }
+
   function pickWord() {
-    var deck = (store('deck' + WORDS.length) || '').split(',');
-    var clean = [];
-    for (var i = 0; i < deck.length; i++) { if (deck[i] !== '' && WORDS[+deck[i]]) { clean.push(+deck[i]); } }
-    if (!clean.length) {
-      for (var j = 0; j < WORDS.length; j++) { clean.push(j); }
-      shuffle(clean);
+    var free = [], i, w;
+    var shown = {};
+    for (i = 0; i < pad.pending.length; i++) { shown[pad.pending[i]] = true; }
+    for (i = 0; i < WORDS.length; i++) {
+      w = WORDS[i][0];
+      if (!pad.used[w] && !shown[w]) { free.push(i); }
     }
-    var n = clean.pop();
-    store('deck' + WORDS.length, clean.join(','));
-    return WORDS[n];
+    if (!free.length) {
+      // Ya han salido todas: se empieza otra vez.
+      pad.used = {};
+      saveUsed();
+      for (i = 0; i < WORDS.length; i++) { if (!shown[WORDS[i][0]]) { free.push(i); } }
+    }
+    var pick = WORDS[free[Math.floor(Math.random() * free.length)]];
+    pad.pending.push(pick[0]);
+    return pick;
+  }
+
+  function wordsDone() {
+    for (var i = 0; i < pad.pending.length; i++) { pad.used[pad.pending[i]] = true; }
+    pad.pending = [];
+    saveUsed();
+  }
+
+  // ---- Pista ----
+  // 1: una raya por letra. 2: ademas, la primera letra. Se ve en la tele hasta que acaba el turno.
+  function hintText(word, level) {
+    var parts = word.split(' '), out = [], first = true;
+    for (var i = 0; i < parts.length; i++) {
+      var ch = [];
+      for (var j = 0; j < parts[i].length; j++) {
+        var c = parts[i].charAt(j);
+        if (/[A-Za-z]/.test(c)) {
+          ch.push(level >= 2 && first ? c.toUpperCase() : '_');
+          first = false;
+        } else {
+          ch.push(c);
+        }
+      }
+      out.push(ch.join(' '));
+    }
+    return out.join('   ');
+  }
+
+  function paintHintButton() {
+    var b = $('btnHint');
+    var lv = pad.hintLevel || 0;
+    b.disabled = lv >= 2;
+    b.innerHTML = lv === 0 ? 'Clue' : (lv === 1 ? 'Another clue' : 'No more clues');
+    $('padWord').innerHTML = '<small>' + (lv ? 'TV clue: <span class="hint-mini">' + hintText(pad.word[0], lv) + '</span>' : 'Draw this:') +
+      '</small>' + pad.word[0];
+  }
+
+  onTap($('btnHint'), function () {
+    if ((pad.hintLevel || 0) >= 2) { return; }
+    pad.hintLevel = (pad.hintLevel || 0) + 1;
+    pad.game.hint = hintText(pad.word[0], pad.hintLevel);
+    saveGame();
+    paintHintButton();
+  });
+
+  function resetHint() {
+    pad.hintLevel = 0;
+    pad.game.hint = null;
   }
 
   // ---- Dibujar ----
@@ -481,7 +566,7 @@
     // Ewan solo ve el dibujito si lo pide con el boton.
     $('padHint').innerHTML = help === 'trace' ? pad.word[1] : '';
     if (help === 'picture') { show($('btnPic')); } else { hide($('btnPic')); }
-    $('padWord').innerHTML = '<small>Draw this:</small>' + pad.word[0];
+    paintHintButton();
     padLayout();
   }
 
@@ -634,6 +719,7 @@
 
   onTap($('btnNewWord'), function () {
     pad.word = pickWord();
+    if (pad.game.hint) { resetHint(); saveGame(); } else { resetHint(); }
     padClearBoard(true);
     padDraw();
   });
@@ -645,6 +731,8 @@
     var i = 0;
     for (var k = 0; k < g.players.length; k++) { if (g.players[k] === g.drawer) { i = k; } }
     g.result = result;
+    g.hint = null;
+    wordsDone();
     g.turn++;
     g.drawer = g.players[(i + 1) % g.players.length];
     g.state = g.turn >= g.total ? 'end' : 'pass';

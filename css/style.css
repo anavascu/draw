@@ -40,6 +40,11 @@ img.face { display: inline-block; vertical-align: middle; -webkit-user-drag: non
 #tvTopFace img.face { width: 11vh !important; height: 11vh !important; }
 #tvTopText { -webkit-flex: 1; flex: 1; font-size: 5.5vh; font-weight: bold; }
 #tvTurn { font-size: 3vh; color: #6b6f9a; }
+#tvHintBox { font-size: 2.6vh; color: #6b6f9a; margin: 0 3vh; padding: 0.6vh 2vh; border: 0.3vh solid #f3c3a6;
+  border-radius: 1.2vh; white-space: nowrap; }
+#tvHint { font-size: 4.4vh; font-weight: bold; color: #e8590c; white-space: pre; margin-left: 1vh; font-family: "Courier New", monospace; }
+#tvHintBox.long #tvHint { font-size: 3vh; }
+.hint-mini { color: #e8590c; white-space: pre; font-family: "Courier New", monospace; font-weight: bold; }
 #tvMain { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; padding: 0 3% 3%; }
 #tvBoardWrap { -webkit-flex: 1; flex: 1; position: relative; }
 #tvBoard { position: absolute; background: #fff; border-radius: 1.5vh; overflow: hidden; box-shadow: 0 0 0 0.6vh #2b2d6e, 0 1vh 2.5vh rgba(43,45,110,0.3); }
