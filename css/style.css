@@ -81,6 +81,7 @@ img.face { display: inline-block; vertical-align: middle; -webkit-user-drag: non
   -webkit-align-items: center; align-items: center; }
 #padSetup > :first-child, #padPass > :first-child, #padEnd > :first-child { margin-top: auto; }
 #padSetup > :last-child, #padPass > :last-child, #padEnd > :last-child { margin-bottom: auto; }
+#endList { margin: 12px 0; }
 #endList.many .end-row { padding: 2px 20px; margin: 6px auto; font-size: 26px; }
 #padSetup .sub { margin: 4px 0 6px; }
 #padSetup .rounds { margin: 0 24px 0 0; display: inline-block; vertical-align: middle; }

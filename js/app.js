@@ -221,7 +221,8 @@
         var p = (g.scores && g.scores[g.players[i]]) || 0;
         if (p > best) { best = p; win = [g.players[i]]; } else if (p === best) { win.push(g.players[i]); }
       }
-      var txt = win.length === 1 ? name(win[0]) + ' wins!' : 'It\'s a tie!';
+      if (best <= 0) { win = []; }
+      var txt = best <= 0 ? 'No points this time!' : (win.length === 1 ? name(win[0]) + ' wins!' : 'It\'s a tie!');
       ov.innerHTML = '<div class="faces" id="ovFaces"></div><div class="word">' + txt + '</div>' +
         resultHtml(g.result) + '<div class="note">Well done, everyone!</div>';
       facesHtml($('ovFaces'), win, 280);
@@ -768,13 +769,18 @@
     var best = g.scores[list[0]] || 0;
     var box = $('endList');
     box.innerHTML = '';
-    setClass(box, 'many', list.length > 5);
+    // Que la lista y los botones quepan en la pantalla sin deslizar.
+    var per = Math.floor((window.innerHeight - 240) / list.length);
+    var fs = per - 24;
+    if (fs > 100) { fs = 100; }
+    if (fs < 40) { fs = 40; }
+    setClass(box, 'many', fs < 90);
     for (var i = 0; i < list.length; i++) {
       var row = document.createElement('div');
       var pts = g.scores[list[i]] || 0;
-      row.className = 'end-row' + (pts === best ? ' win' : '');
-      row.appendChild(face(list[i], window.innerWidth < 700 || list.length > 5 ? 70 : 100));
-      var n = document.createElement('div'); n.className = 'name'; n.innerHTML = name(list[i]) + (pts === best ? ' 🏆' : '');
+      row.className = 'end-row' + (best > 0 && pts === best ? ' win' : '');
+      row.appendChild(face(list[i], fs));
+      var n = document.createElement('div'); n.className = 'name'; n.innerHTML = name(list[i]) + (best > 0 && pts === best ? ' 🏆' : '');
       var p = document.createElement('div'); p.className = 'pts'; p.innerHTML = pts;
       row.appendChild(n); row.appendChild(p);
       box.appendChild(row);
