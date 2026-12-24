@@ -295,7 +295,11 @@
     mode = 'pad';
     show($('pad'));
     pad.ctx = $('padCanvas').getContext('2d');
-    window.onresize = function () { if (mode === 'pad') { padLayout(); } };
+    window.onresize = function () {
+      if (mode !== 'pad') { return; }
+      padLayout();
+      if (!hasClass($('padSetup'), 'hidden')) { setupFaces(); }
+    };
     buildColors();
     padSetup();
     FB.get('/game', function (ok, g) {
@@ -310,10 +314,23 @@
   // ---- Inicio: jugadores y rondas ----
   function padSetup() {
     panes('padSetup');
-    var prev = (store('players') || '').split(',');
-    pad.selected = {};
-    for (var i = 0; i < prev.length; i++) { if (prev[i]) { pad.selected[prev[i]] = true; } }
+    pad.selected = {};          // nadie elegido al empezar
     pad.rounds = +(store('rounds') || 2) || 2;
+    setupFaces();
+    $('roundsNum').innerHTML = pad.rounds;
+    updateStart();
+  }
+
+  // Caras de la pantalla de inicio, del tamano que quepa en la pantalla (sin tener que deslizar).
+  function setupFaces() {
+    var h = window.innerHeight, w = window.innerWidth;
+    var perRow = w < 700 ? 3 : 4;
+    var rows = Math.ceil(FACES.PEOPLE.length / perRow);
+    var size = Math.floor((h - 230) / rows) - 76;
+    var byWidth = Math.floor(Math.min(w - 40, 900) / perRow) - 46;
+    if (size > byWidth) { size = byWidth; }
+    if (size > 144) { size = 144; }
+    if (size < 56) { size = 56; }
     var box = $('setupFaces');
     box.innerHTML = '';
     for (var j = 0; j < FACES.PEOPLE.length; j++) {
@@ -321,16 +338,16 @@
         pad.selected[id] = !pad.selected[id];
         setClass(btn, 'on', pad.selected[id]);
         updateStart();
-      }, pad.selected[FACES.PEOPLE[j].id]));
+      }, pad.selected[FACES.PEOPLE[j].id], size));
     }
-    $('roundsNum').innerHTML = pad.rounds;
-    updateStart();
   }
 
-  function faceButton(id, fn, on) {
+  function faceButton(id, fn, on, size) {
     var b = document.createElement('button');
     b.className = 'fbtn' + (on ? ' on' : '');
-    b.appendChild(face(id, window.innerWidth < 700 ? 96 : 144));
+    size = size || (window.innerWidth < 700 ? 96 : 144);
+    b.style.width = (size + 26) + 'px';
+    b.appendChild(face(id, size));
     var t = document.createElement('div');
     t.innerHTML = name(id);
     b.appendChild(t);

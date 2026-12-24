@@ -9,8 +9,8 @@ var FACES = (function () {
     { id: 'adelyn', name: 'Adelyn', shirt: '#8e5bd1' },
     { id: 'ewan', name: 'Ewan', shirt: '#e8892b' },
     { id: 'ander', name: 'Ander', shirt: '#3fae5a' },
-    { id: 'maria', name: 'Aunt Maria', shirt: '#2a9d9a' },
-    { id: 'santi', name: 'Uncle Santi', shirt: '#55606e' }
+    { id: 'maria', name: 'Tía María', shirt: '#2a9d9a' },
+    { id: 'santi', name: 'Tío Santi', shirt: '#55606e' }
   ];
 
   var BY_ID = {};
