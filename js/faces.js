@@ -357,27 +357,48 @@ var FACES = (function () {
     ctx.restore();
   }
 
-  // Crea un <canvas> con la cara (nitido en pantallas retina).
-  function canvas(id, cssSize) {
-    var c = document.createElement('canvas');
-    var r = window.devicePixelRatio || 1;
-    if (r > 2) { r = 2; }
-    c.width = Math.round(cssSize * r);
-    c.height = Math.round(cssSize * r);
-    c.style.width = cssSize + 'px';
-    c.style.height = cssSize + 'px';
-    c.className = 'face';
-    var ctx = c.getContext('2d');
-    // recorta en circulo
+  // Devuelve una imagen <img> con la cara (nitida en pantallas retina).
+  // Cada cara se dibuja una sola vez por tamano en un lienzo compartido y se guarda como
+  // imagen: asi se gasta muy poca memoria (los iPad antiguos dejan caras en blanco si hay
+  // demasiados lienzos).
+  var cache = {};
+  var work = null;
+
+  function picture(id, px) {
+    var key = id + '_' + px;
+    if (cache[key]) { return cache[key]; }
+    if (!work) { work = document.createElement('canvas'); }
+    work.width = px;
+    work.height = px;
+    var ctx = work.getContext('2d');
+    ctx.clearRect(0, 0, px, px);
+    ctx.save();
     ctx.beginPath();
-    ctx.arc(c.width / 2, c.height / 2, c.width / 2, 0, Math.PI * 2, false);
+    ctx.arc(px / 2, px / 2, px / 2, 0, Math.PI * 2, false);
     ctx.fillStyle = '#eef0f6';
     ctx.fill();
-    ctx.save();
     ctx.clip();
-    draw(ctx, id, -c.width * 0.09, c.width * 0.03, c.width * 1.18);
+    draw(ctx, id, -px * 0.09, px * 0.03, px * 1.18);
     ctx.restore();
-    return c;
+    cache[key] = work.toDataURL('image/png');
+    return cache[key];
+  }
+
+  function canvas(id, cssSize) {
+    var r = window.devicePixelRatio || 1;
+    if (r > 2) { r = 2; }
+    var px = Math.round(cssSize * r / 20) * 20;   // pocos tamanos distintos
+    if (px < 40) { px = 40; }
+    var img = document.createElement('img');
+    img.src = picture(id, px);
+    img.width = cssSize;
+    img.height = cssSize;
+    img.style.width = cssSize + 'px';
+    img.style.height = cssSize + 'px';
+    img.className = 'face';
+    img.alt = BY_ID[id] ? BY_ID[id].name : '';
+    img.draggable = false;
+    return img;
   }
 
   return { PEOPLE: PEOPLE, BY_ID: BY_ID, draw: draw, canvas: canvas };

@@ -11,6 +11,7 @@ html, body {
 }
 button { font-family: inherit; cursor: pointer; }
 .hidden { display: none !important; }
+img.face { display: inline-block; vertical-align: middle; -webkit-user-drag: none; pointer-events: none; }
 .screen { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 
 .logo { font-size: 72px; margin: 0; text-align: center; color: #2b2d6e; letter-spacing: -1px;
@@ -36,7 +37,7 @@ button { font-family: inherit; cursor: pointer; }
 #tv { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
 #tvTop { height: 13%; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 0 3%; }
 #tvTopFace { width: 11vh; height: 11vh; margin-right: 2vh; }
-#tvTopFace canvas { width: 11vh !important; height: 11vh !important; }
+#tvTopFace img.face { width: 11vh !important; height: 11vh !important; }
 #tvTopText { -webkit-flex: 1; flex: 1; font-size: 5.5vh; font-weight: bold; }
 #tvTurn { font-size: 3vh; color: #6b6f9a; }
 #tvMain { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; padding: 0 3% 3%; }
@@ -50,7 +51,7 @@ button { font-family: inherit; cursor: pointer; }
   text-align: center; font-size: 5vh; padding: 3vh;
 }
 #tvOverlay .faces { display: -webkit-flex; display: flex; margin: 2vh 0; }
-#tvOverlay .faces canvas { width: 30vh !important; height: 30vh !important; margin: 0 1vh; }
+#tvOverlay .faces img.face { width: 30vh !important; height: 30vh !important; margin: 0 1vh; }
 #tvOverlay .word { font-size: 8vh; color: #e8590c; font-weight: bold; text-transform: uppercase; }
 #tvOverlay .note { font-size: 3vh; color: #6b6f9a; margin-top: 2vh; }
 #tvScores { width: 21%; margin-left: 2.5%; overflow: hidden; }
@@ -60,8 +61,8 @@ button { font-family: inherit; cursor: pointer; }
   background: #fff; border-radius: 1.5vh; margin-bottom: 1.2vh; padding: 0.6vh 1.5vh;
   font-size: 3.2vh; border: 0.3vh solid #d6d9e8; box-shadow: 0 0.5vh 1.5vh rgba(43,45,110,0.16);
 }
-.score canvas { width: 11vh !important; height: 11vh !important; margin-right: 1.5vh; }
-#tvScores.many .score canvas { width: 8.5vh !important; height: 8.5vh !important; }
+.score img.face { width: 11vh !important; height: 11vh !important; margin-right: 1.5vh; }
+#tvScores.many .score img.face { width: 8.5vh !important; height: 8.5vh !important; }
 #tvScores.many .score { margin-bottom: 0.9vh; }
 .score .name { -webkit-flex: 1; flex: 1; }
 .score .pts { font-size: 5vh; font-weight: bold; color: #e8590c; }
@@ -83,7 +84,7 @@ button { font-family: inherit; cursor: pointer; }
   background: #fff; border: 4px solid #d6d9e8; border-radius: 22px; margin: 10px; padding: 10px 8px 8px;
   color: #2b2d6e; font-size: 20px; width: 170px; opacity: 0.45; box-shadow: 0 4px 14px rgba(43,45,110,0.16);
 }
-.fbtn canvas { display: block; margin: 0 auto 4px; }
+.fbtn img.face { display: block; margin: 0 auto 4px; }
 .fbtn.on { opacity: 1; border-color: #ffb800; box-shadow: 0 6px 18px rgba(255,170,0,0.3); }
 .pick-box .fbtn { opacity: 1; }
 .rounds { font-size: 26px; margin: 20px 0; }
@@ -99,7 +100,7 @@ button { font-family: inherit; cursor: pointer; }
 .btn:disabled { opacity: 0.4; }
 .btn.warn { background: #ff7a59; border-color: #d9583a; color: #fff; }
 .link { background: none; border: none; color: #6b6f9a; font-size: 18px; text-decoration: underline; margin-top: 22px; padding: 10px; }
-.big-face canvas { margin: 10px auto; display: block; }
+.big-face img.face { margin: 10px auto; display: block; }
 #padPass h2 { font-size: 38px; margin: 10px 0 20px; }
 .result { font-size: 24px; color: #6b6f9a; min-height: 30px; }
 .result b { color: #e8590c; text-transform: uppercase; }
@@ -131,7 +132,7 @@ button { font-family: inherit; cursor: pointer; }
 #endList { margin: 20px 0; }
 .end-row { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; font-size: 30px;
   background: #fff; border: 3px solid #d6d9e8; border-radius: 18px; margin: 10px auto; padding: 6px 20px; width: 480px; box-shadow: 0 4px 14px rgba(43,45,110,0.16); }
-.end-row canvas { margin-right: 16px; }
+.end-row img.face { margin-right: 16px; }
 .end-row .name { -webkit-flex: 1; flex: 1; text-align: left; }
 .end-row .pts { font-size: 40px; color: #e8590c; font-weight: bold; }
 .end-row.win { border-color: #ffb800; }
