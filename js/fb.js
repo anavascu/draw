@@ -1,6 +1,8 @@
 /* Draw it! - Firebase Realtime Database sin librerias (REST + EventSource). ES5. */
 var FB = (function () {
   var BASE = 'https://draw-it-d8222-default-rtdb.europe-west1.firebasedatabase.app/drawit';
+  // Pruebas: con ?test en la direccion se usa una zona aparte, sin tocar la partida de la familia.
+  if (/[?&]test\b/.test(location.search)) { BASE += '/test'; }
 
   // ---- Escritura: una cola en orden, una peticion cada vez ----
   var queue = [];

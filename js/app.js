@@ -518,8 +518,9 @@
   function paintHintButton() {
     var b = $('btnHint');
     var lv = pad.hintLevel || 0;
+    // Tras la segunda pista el boton queda en flojito (no se puede tocar).
     b.disabled = lv >= 2;
-    b.innerHTML = lv === 0 ? 'Clue' : (lv === 1 ? 'Another clue' : 'No more clues');
+    b.innerHTML = lv === 1 ? 'Another clue' : 'Clue';
     $('padWord').innerHTML = '<small>' + (lv ? 'TV clue: <span class="hint-mini">' + hintText(pad.word[0], lv) + '</span>' : 'Draw this:') +
       '</small>' + pad.word[0];
   }
@@ -800,7 +801,7 @@
       if (!v || v === BUILD || location.search.indexOf('v=' + v) >= 0) { return; }
       // En el iPad no interrumpir una partida: solo en la pantalla de inicio.
       if (mode === 'pad' && hasClass($('padSetup'), 'hidden')) { return; }
-      location.replace(location.pathname + '?v=' + v + location.hash);
+      location.replace(location.pathname + '?v=' + v + (/[?&]test\b/.test(location.search) ? '&test' : '') + location.hash);
     };
     xhr.send(null);
   }
