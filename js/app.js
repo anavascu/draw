@@ -1,6 +1,6 @@
 /* Draw it! - logica del juego. El iPad manda; la tele solo mira. ES5. */
 (function () {
-  var W = 1000, H = 750;          // tamano logico de la pizarra (4:3)
+  var W = 1000, H = 625;          // tamano logico de la pizarra (16:10, aprovecha la tele y el iPad)
   var PEN = 10;                    // grosor del rotulador
   var HELP = { ander: 'trace', ewan: 'picture' };   // ayudas para los que aun no leen bien
   var COLORS = ['#222222', '#e53935', '#1e88e5', '#43a047', '#fdd835', '#fb8c00', '#6d4c41', '#8e24aa'];
@@ -104,6 +104,7 @@
       else if (k === 39 || k === 40) { roleFocus = 1; paintRoleFocus(); e.preventDefault(); }
       else if (k === 13) { e.preventDefault(); startRole(roleFocus === 0 ? 'tv' : 'pad'); }
     } else if (mode === 'tv') {
+      keepAwake();
       // Boton "atras" del mando (461 en LG) o Esc: volver a elegir aparato.
       if (k === 461 || k === 27 || k === 8) { e.preventDefault(); location.hash = ''; location.reload(); }
     }
@@ -125,6 +126,31 @@
       window.onresize = function () { if (mode === 'tv') { tvLayout(); } else if (mode === 'pad') { padLayout(); } };
     }
     tvRender();
+    keepAwake();
+  }
+
+  // Que la tele no se ponga en reposo: un video blanco diminuto en bucle y, si el
+  // navegador lo permite, el bloqueo de pantalla (Wake Lock).
+  var awakeStarted = false;
+  function keepAwake() {
+    var v = $('awake');
+    if (v && v.paused) {
+      v.muted = true;
+      try { var p = v.play(); if (p && p['catch']) { p['catch'](function () { }); } } catch (e) { }
+    }
+    if (navigator.wakeLock && navigator.wakeLock.request && !tv.lock) {
+      try {
+        navigator.wakeLock.request('screen')['then'](function (l) {
+          tv.lock = l;
+          l.addEventListener('release', function () { tv.lock = null; });
+        }, function () { });
+      } catch (e2) { }
+    }
+    if (!awakeStarted) {
+      awakeStarted = true;
+      setInterval(keepAwake, 30000);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) { keepAwake(); } }, false);
+    }
   }
 
   function tvLayout() {

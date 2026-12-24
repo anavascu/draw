@@ -53,11 +53,12 @@ button { font-family: inherit; cursor: pointer; }
 #tvOverlay .faces canvas { width: 30vh !important; height: 30vh !important; margin: 0 1vh; }
 #tvOverlay .word { font-size: 8vh; color: #e8590c; font-weight: bold; text-transform: uppercase; }
 #tvOverlay .note { font-size: 3vh; color: #6b6f9a; margin-top: 2vh; }
-#tvScores { width: 26%; margin-left: 3%; overflow: hidden; }
+#tvScores { width: 21%; margin-left: 2.5%; overflow: hidden; }
+#awake { position: absolute; left: 0; bottom: 0; width: 4px; height: 4px; opacity: 0.02; pointer-events: none; }
 .score {
   display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center;
   background: #fff; border-radius: 1.5vh; margin-bottom: 1.2vh; padding: 0.6vh 1.5vh;
-  font-size: 3.4vh; border: 0.3vh solid #d6d9e8; box-shadow: 0 0.5vh 1.5vh rgba(43,45,110,0.16);
+  font-size: 3.2vh; border: 0.3vh solid #d6d9e8; box-shadow: 0 0.5vh 1.5vh rgba(43,45,110,0.16);
 }
 .score canvas { width: 11vh !important; height: 11vh !important; margin-right: 1.5vh; }
 #tvScores.many .score canvas { width: 8.5vh !important; height: 8.5vh !important; }
