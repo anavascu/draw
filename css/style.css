@@ -121,7 +121,13 @@ img.face { display: inline-block; vertical-align: middle; -webkit-user-drag: non
 #padWord small { font-size: 20px; color: #6b6f9a; text-transform: none; font-weight: normal; display: block; }
 #padHint:empty { display: none; }
 #btnPic { margin-left: 24px; }
-#btnNewWord { margin-left: auto; }
+#btnNewWord { margin-left: 14px; }
+#btnHint { margin-left: auto; background: #ffd23f; border-color: #e0a800; color: #5a3b00; box-shadow: 0 4px 0 #e0a800;
+  border-radius: 30px; -webkit-transform: rotate(-4deg); transform: rotate(-4deg); }
+#btnHint .bulb { display: inline-block; margin-right: 6px; -webkit-transform: rotate(12deg); transform: rotate(12deg); }
+#btnHint:active { -webkit-transform: rotate(3deg) scale(0.95); transform: rotate(3deg) scale(0.95); }
+#btnHint:disabled { background: #fff; border-color: #e3e5ef; color: #b9bccf; box-shadow: 0 4px 0 #e3e5ef; -webkit-transform: none; transform: none; }
+#btnHint:disabled .bulb { opacity: 0.4; }
 #padDraw.picture #padHint { font-size: 70px; }
 #padDraw.ander #padTop { height: 140px; }
 #padDraw.ander #padHint { font-size: 110px; }

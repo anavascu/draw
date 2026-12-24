@@ -520,7 +520,7 @@
     var lv = pad.hintLevel || 0;
     // Tras la segunda pista el boton queda en flojito (no se puede tocar).
     b.disabled = lv >= 2;
-    b.innerHTML = lv === 1 ? 'Another clue' : 'Clue';
+    b.innerHTML = '<span class="bulb">💡</span>' + (lv === 1 ? 'Another clue' : 'Clue');
     $('padWord').innerHTML = '<small>' + (lv ? 'TV clue: <span class="hint-mini">' + hintText(pad.word[0], lv) + '</span>' : 'Draw this:') +
       '</small>' + pad.word[0];
   }
