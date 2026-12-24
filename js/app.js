@@ -700,6 +700,25 @@
     padSetup();
   });
 
+  // ---------- Version nueva ----------
+  // Si se ha publicado una version nueva, recargar con ella (el navegador guarda copias viejas).
+  function checkVersion() {
+    if (typeof BUILD === 'undefined' || BUILD.indexOf('BUILD') >= 0) { return; }
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', 'version.txt?t=' + new Date().getTime(), true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4 || xhr.status !== 200) { return; }
+      var v = (xhr.responseText || '').replace(/\s/g, '');
+      if (!v || v === BUILD || location.search.indexOf('v=' + v) >= 0) { return; }
+      // En el iPad no interrumpir una partida: solo en la pantalla de inicio.
+      if (mode === 'pad' && hasClass($('padSetup'), 'hidden')) { return; }
+      location.replace(location.pathname + '?v=' + v + location.hash);
+    };
+    xhr.send(null);
+  }
+  checkVersion();
+  setInterval(checkVersion, 5 * 60 * 1000);
+
   // ---------- Arranque ----------
   // Se puede entrar directo con #tv o #ipad en la direccion.
   var h = (location.hash || '').toLowerCase();
