@@ -125,13 +125,13 @@ img.face { display: inline-block; vertical-align: middle; -webkit-user-drag: non
 #btnPic { margin-left: 24px; }
 #btnNewWord { margin-left: 14px; }
 /* Boton de pista: igual en el iPad (#btnHint) y en la tele (#tvClue) */
-.clue-btn { background: #ffd23f; border: 3px solid #e0a800; color: #5a3b00; box-shadow: 0 4px 0 #e0a800; font-weight: bold;
+.clue-btn { background: #fff; border: 3px solid #d6d9e8; color: #2b2d6e; box-shadow: 0 4px 0 #d9dbe8; font-weight: bold;
   border-radius: 30px; display: inline-block; }
 .clue-btn .bulb { display: inline-block; margin-right: 6px; }
 #btnHint:active { -webkit-transform: scale(0.96); transform: scale(0.96); }
 .clue-btn.off, #btnHint:disabled { background: #fff; border-color: #e3e5ef; color: #b9bccf; box-shadow: 0 4px 0 #e3e5ef; -webkit-transform: none; transform: none; opacity: 1; }
 .clue-btn.off .bulb, #btnHint:disabled .bulb { opacity: 0.4; }
-#tvClue { font-size: 3vh; padding: 0.9vh 2.4vh; border-width: 0.35vh; box-shadow: 0 0.5vh 0 #e0a800; border-radius: 4vh; }
+#tvClue { font-size: 3vh; padding: 0.9vh 2.4vh; border-width: 0.35vh; box-shadow: 0 0.5vh 0 #d9dbe8; border-radius: 4vh; }
 #tvClue.off { box-shadow: 0 0.5vh 0 #e3e5ef; }
 #padDraw.picture #padHint { font-size: 70px; }
 #padDraw.ander #padTop { height: 140px; }
